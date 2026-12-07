@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeowRecoveryG</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#090711;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+background:#171027;
+padding:22px 10px;
+text-align:center;
+border-bottom:2px solid #984cff;
+}
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#c49aff;
+letter-spacing:2px;
+}
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:8px;
+margin-top:20px;
+}
+nav button{
+background:#302044;
+color:white;
+border:1px solid #7540a9;
+padding:11px 14px;
+border-radius:5px;
+cursor:pointer;
+}
+nav button:hover{
+background:#8744d9;
+}
+section{
+display:none;
+max-width:850px;
+margin:auto;
+padding:35px 18px;
+text-align:center;
+animation:appear .35s ease;
+}
+section.active{display:block}
+@keyframes appear{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+h1,h2{color:#c49aff}
+p{color:#c8bfd5;line-height:1.6}
+.card{
+background:#191326;
+border:1px solid #51317b;
+border-radius:12px;
+padding:25px;
+margin:18px 0;
+}
+.button{
+display:inline-block;
+background:#873ee0;
+color:white;
+padding:14px 23px;
+border:0;
+border-radius:7px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+}
+.button:hover{background:#a66aff}
+#result{
+display:none;
+margin-top:20px;
+padding:20px;
+background:#193522;
+border:1px solid #48a968;
+border-radius:10px;
+}
+footer{
+text-align:center;
+padding:25px;
+background:#171027;
+color:#aaa0b9;
+margin-top:35px;
+}
+.small{
+font-size:12px;
+color:#a99bb8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MeowRecoveryG</div>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('roblox')">Roblox</button>
+<button onclick="showPage('gooba')">Gooba</button>
+<button onclick="showPage('projects')">Projects</button>
+<button onclick="showPage('recovery')">Recovery</button>
+</nav>
+</header>
+
+<section id="home" class="active">
+<h1>BIENVENIDO A MEOWRECOVERYG</h1>
+<p>Un mundo de juegos, tecnología y proyectos.</p>
+
+<div class="card">
+<h2>💜 MEOWRECOVERYG</h2>
+<p>Explora nuestras secciones y descubre nuestros proyectos.</p>
+</div>
+</section>
+
+<section id="roblox">
+<h1>🎮 ROBLOX</h1>
+<div class="card">
+<h2>Perfil del creador</h2>
+<p>Usuario: <strong>@7w7laos</strong></p>
+<a class="button" href="https://www.roblox.com/" target="_blank">
+Visitar Roblox
+</a>
+</div>
+</section>
+
+<section id="gooba">
+<h1>🤖 GOOBA BOT</h1>
+<div class="card">
+<h2>Conoce a Gooba</h2>
+<p>Bot de Discord con comandos y herramientas para comunidades.</p>
+<a class="button" href="https://discord.com/" target="_blank">
+Discord
+</a>
+</div>
+</section>
+
+<section id="projects">
+<h1>🛠️ PROJECTS</h1>
+<div class="card">
+<h2>🔒 Acceso restringido</h2>
+<p>No permiso para ver esto</p>
+</div>
+</section>
+
+<section id="recovery">
+<h1>💎 RECOVERY CENTER</h1>
+
+<div class="card">
+<h2>¿Necesitas ayuda con tus Robux?</h2>
+
+<p>Pulsa el botón para copiar nuestro usuario de Discord.</p>
+
+<button class="button" onclick="copyDiscord()">
+💎 RECUPERAR ROBUX
+</button>
+
+<div id="result">
+<h2>¡Copiado!</h2>
+<p>¡Escríbeme para recuperar tus Robux!</p>
+<strong>@nikkyds12</strong>
+</div>
+
+<p class="small">
+Broma interactiva no oficial. No recupera Robux reales
+ni solicita contraseñas o datos de Roblox.
+</p>
+</div>
+</section>
+
+<footer>
+<p>Made by meow (@7w7laos)</p>
+<p>© 2026 MeowRecoveryG</p>
+<p>Independent project</p>
+</footer>
+
+<script>
+function showPage(page){
+document.querySelectorAll('section').forEach(s=>{
+s.classList.remove('active');
+});
+document.getElementById(page).classList.add('active');
+window.scrollTo(0,0);
+}
+
+async function copyDiscord(){
+const result=document.getElementById('result');
+
+try{
+await navigator.clipboard.writeText('@nikkyds12');
+}catch(e){
+const input=document.createElement('textarea');
+input.value='@nikkyds12';
+document.body.appendChild(input);
+input.select();
+document.execCommand('copy');
+input.remove();
+}
+
+result.style.display='block';
+}
+</script>
+
+</body>
+  </html>
+  
